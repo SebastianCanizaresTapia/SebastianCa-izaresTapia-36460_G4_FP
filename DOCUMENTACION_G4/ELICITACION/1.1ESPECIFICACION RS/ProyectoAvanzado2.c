@@ -1,12 +1,15 @@
+//Grupo 4
+//Integrantes: Jhostyn Paca, Samanata Simba, Sebastian Cañizares 
+
 #include <stdio.h>
 #include <stdlib.h>
 
-/* ---------- Constantes ---------- */
-#define MAX_LINEA     100              /* largo maximo de una linea de numeros */
-#define MAX_PRODUCTO  50               /* 49 letras + el '\0' final */
-#define MAX_CENTAVOS  100000000000LL   /* 1,000,000,000.00 : tope de saldo y de cada monto */
+// ---------- Constantes ---------- 
+#define MAX_LINEA     100              // largo maximo de una linea de numeros 
+#define MAX_PRODUCTO  50               // 49 letras + el '\0' final 
+#define MAX_CENTAVOS  100000000000LL   //1,000,000,000.00 : tope de saldo y de cada monto 
 
-/* Resultados de parsearDinero */
+// Resultados de parsearDinero 
 #define MONTO_OK         1
 #define MONTO_FORMATO    0
 #define MONTO_DECIMALES -1
@@ -18,7 +21,7 @@
   (por ejemplo 0.3 - 0.1 - 0.2 no daba exactamente 0).
 */
 
-/* ---------- Prototipos ---------- */
+// ---------- Prototipos ---------- 
 void      mostrarMenu(void);
 int       quiereIngresar(void);
 int       validarSaldo(long long *saldo);
@@ -38,7 +41,7 @@ void      imprimirDinero(const char *etiqueta, long long centavos);
 int       cabeEnSaldo(long long saldo, long long monto);
 void      finEntrada(void);
 
-/* ---------- main ---------- */
+// ---------- main ---------- 
 int main() {
     long long saldo;
     long opcion;
@@ -92,9 +95,9 @@ int main() {
     return 0;
 }
 
-/* ---------- Logica del programa ---------- */
+// ---------- Logica del programa ---------- 
 
-/* Devuelve 1 si el saldo quedo positivo y 0 si el usuario decidio no ingresar dinero */
+// Devuelve 1 si el saldo quedo positivo y 0 si el usuario decidio no ingresar dinero 
 int validarSaldo(long long *saldo) {
     while (*saldo <= 0) {
         printf("\nLo siento, debes tener dinero para continuar.\n");
@@ -207,9 +210,9 @@ void mostrarSaldo(long long saldo) {
     imprimirDinero("Tu saldo actual es: ", saldo);
 }
 
-/* ---------- Lectura segura de datos ---------- */
+// ---------- Lectura segura de datos ---------- 
 
-/* Se termino la entrada (Ctrl+D / Ctrl+Z o archivo agotado): cerrar sin colgarse */
+// Se termino la entrada (Ctrl+D / Ctrl+Z o archivo agotado): cerrar sin colgarse 
 void finEntrada(void) {
     printf("\nSe cerro la entrada de datos. Adios.\n");
     exit(0);
@@ -247,7 +250,7 @@ int leerLinea(char *buf, int tam) {
     return resultado;
 }
 
-/* 1 si el texto solo tiene espacios, tabuladores o '\r' hasta el final */
+// 1 si el texto solo tiene espacios, tabuladores o '\r' hasta el final 
 int soloEspacios(const char *s) {
     while (*s == ' ' || *s == '\t' || *s == '\r') {
         s++;
@@ -255,7 +258,7 @@ int soloEspacios(const char *s) {
     return *s == '\0';
 }
 
-/* Quita los espacios del inicio y del final */
+// Quita los espacios del inicio y del final 
 void recortar(char *s) {
     int ini = 0, fin = 0, i;
 
@@ -274,7 +277,7 @@ void recortar(char *s) {
     s[fin - ini] = '\0';
 }
 
-/* Lee un numero entero. Devuelve 1 si lo es y 0 si no (letras, decimales, vacio...) */
+// Lee un numero entero. Devuelve 1 si lo es y 0 si no (letras, decimales, vacio...) 
 int leerEntero(long *valor) {
     char linea[MAX_LINEA];
     char *fin;
@@ -292,7 +295,7 @@ int leerEntero(long *valor) {
     return fin != linea && soloEspacios(fin);
 }
 
-/* Lee el nombre de un producto (con espacios) y exige que no quede vacio */
+// Lee el nombre de un producto (con espacios) y exige que no quede vacio 
 void leerProducto(char *producto) {
     while (1) {
         if (leerLinea(producto, MAX_PRODUCTO) == 0) {
@@ -397,9 +400,9 @@ long long leerMonto(int permitirCero) {
     }
 }
 
-/* ---------- Apoyo ---------- */
+// ---------- Apoyo ---------- 
 
-/* 1 si sumar 'monto' al saldo no supera el maximo permitido */
+// 1 si sumar 'monto' al saldo no supera el maximo permitido 
 int cabeEnSaldo(long long saldo, long long monto) {
     return monto <= MAX_CENTAVOS - saldo;
 }
